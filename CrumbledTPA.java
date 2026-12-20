@@ -44,7 +44,7 @@ public class CrumbledTPA extends Plugin {
 		try {
 			
 			doCooldown = properties.getBoolean("Cooldown", true);
-			noMovement = properties.getBoolean("NoMovement", false);
+			noMovement = properties.getBoolean("NoMovement", true);
 			cooldown = properties.getInt("CooldownTime", 5);
 			timeoutCooldown = properties.getInt("CommandTimeout", 5);
 			
