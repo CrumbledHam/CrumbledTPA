@@ -16,6 +16,8 @@ public class CrumbledTPA extends Plugin {
 	private String plugin = "CrumbledTPA";
 	private String version = "v0.1";
 	
+	
+	
 	private boolean doCooldown;
 	private boolean noMovement;
 	private int cooldown;
@@ -163,7 +165,7 @@ public class CrumbledTPA extends Plugin {
 			player.sendMessage(Colors.Blue + "[Teleport] " + Colors.Green + "Old teleport cancelled");
 		}
 		
-		ActiveCooldown newCooldown = new ActiveCooldown(name, location, label);
+		ActiveCooldown newCooldown = new ActiveCooldown(name, location);
 		
 		cooldowns.put(name, newCooldown);
 		
@@ -213,14 +215,9 @@ public class CrumbledTPA extends Plugin {
 		}
 	}
 	
-	public void moved(String name) {
-		Player player = etc.getServer().getPlayer(name);
+	public void moved(Player player) {
 		
-		if(player == null) {
-			return;
-		}
-		
-		ActiveCooldown cooldown = cooldowns.remove(name);
+		ActiveCooldown cooldown = cooldowns.remove(player.getName());
 		
 		if(cooldown == null) {
 			return;
@@ -270,8 +267,7 @@ public class CrumbledTPA extends Plugin {
 		public void onPlayerMove(Player player, Location from, Location to) {
 			if(noMovement) {
 				if(from.x != to.x || from.y != to.y || from.z != to.z) {
-					String name = player.getName();
-					moved(name);
+					moved(player);
 				}
 			}
 		}
@@ -295,14 +291,12 @@ public class CrumbledTPA extends Plugin {
 	private class ActiveCooldown{
 		final String player;
 		final Location location;
-		final String label;
 		int countdown = cooldown;
 		ScheduledFuture<?> task;
 		
-		public ActiveCooldown(String player, Location location, String label) {
+		public ActiveCooldown(String player, Location location) {
 			this.player = player;
 			this.location = location;
-			this.label = label;
 		}
 	}
 }
