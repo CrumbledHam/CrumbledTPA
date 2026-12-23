@@ -45,10 +45,10 @@ public class CrumbledTPA extends Plugin {
 		PropertiesFile properties = new PropertiesFile("CrumbledTPA.properties");
 		try {
 			
-			doCooldown = properties.getBoolean("Cooldown", true);
-			noMovement = properties.getBoolean("NoMovement", true);
-			cooldown = properties.getInt("CooldownTime", 5);
-			timeoutCooldown = properties.getInt("CommandTimeout", 5);
+			doCooldown = properties.getBoolean("cooldown", true);
+			noMovement = properties.getBoolean("no-movement", true);
+			cooldown = properties.getInt("tpa-countdown", 5);
+			timeoutCooldown = properties.getInt("tpa-timeout", 5);
 			
 		}catch (Exception e) {
 			log.severe("Exception while trying to read from CrumbledTPA.properties " + e);
